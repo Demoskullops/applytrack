@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApplyTrack – job application tracker for Germany</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>ApplyTrack <span class="country">Germany</span></div>
+    <p class="tagline">Keep every job application in one place: status, deadlines, documents and notes.</p>
+  </header>
+
+  <main>
+    <!-- Dashboard numbers (GET /api/stats) -->
+    <section class="stats" aria-label="Statistics">
+      <div class="tile"><span class="tile-value" id="statTotal">–</span><span class="tile-label">Applications</span></div>
+      <div class="tile"><span class="tile-value" id="statInterview">–</span><span class="tile-label">Interviews</span></div>
+      <div class="tile"><span class="tile-value tile-good" id="statOffer">–</span><span class="tile-label">Offers</span></div>
+      <div class="tile"><span class="tile-value" id="statRate">–</span><span class="tile-label">Response rate</span></div>
+      <div class="tile"><span class="tile-value tile-danger" id="statOverdue">–</span><span class="tile-label">Overdue follow-ups</span></div>
+    </section>
+
+    <!-- Filter + create (GET /api/applications?q=&source=) -->
+    <form class="toolbar" id="filterForm" role="search">
+      <label class="sr-only" for="q">Search by company, position or city</label>
+      <input id="q" type="search" placeholder="Search company, position or city" autocomplete="off">
+      <label class="sr-only" for="sourceFilter">Source</label>
+      <select id="sourceFilter"><option value="">All sources</option></select>
+      <button type="button" id="newBtn" class="primary">+ New application</button>
+    </form>
+
+    <!-- Kanban board -->
+    <section class="board" id="board" aria-label="Application board">
+      <section class="column" data-status="wishlist"><h2><span class="dot s-wishlist"></span>Wishlist <small class="count"></small></h2><ul class="cards"></ul></section>
+      <section class="column" data-status="applied"><h2><span class="dot s-applied"></span>Applied <small class="count"></small></h2><ul class="cards"></ul></section>
+      <section class="column" data-status="interview"><h2><span class="dot s-interview"></span>Interview <small class="count"></small></h2><ul class="cards"></ul></section>
+      <section class="column" data-status="offer"><h2><span class="dot s-offer"></span>Offer <small class="count"></small></h2><ul class="cards"></ul></section>
+      <section class="column" data-status="rejected"><h2><span class="dot s-rejected"></span>Rejected <small class="count"></small></h2><ul class="cards"></ul></section>
+    </section>
+
+    <!-- Insights from /api/stats -->
+    <section class="insights">
+      <div class="panel">
+        <h2>Follow-ups</h2>
+        <ul class="followups" id="followUps"></ul>
+      </div>
+      <div class="panel">
+        <h2>Where you applied</h2>
+        <ul class="bars" id="sourceBars"></ul>
+      </div>
+      <div class="panel">
+        <h2>Response time</h2>
+        <p class="big" id="avgDays">–</p>
+        <p class="muted small">Average days between applying and the first answer (interview, offer or rejection).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / edit dialog (POST / PUT / DELETE /api/applications) -->
+  <dialog id="appDialog" aria-labelledby="dialogTitle">
+    <form id="appForm" novalidate>
+      <h2 id="dialogTitle">New application</h2>
+      <div class="grid2">
+        <div><label for="fCompany">Company *</label><input id="fCompany" required maxlength="100"></div>
+        <div><label for="fPosition">Position *</label><input id="fPosition" required maxlength="100"></div>
+        <div><label for="fCity">City</label><input id="fCity" maxlength="60"></div>
+        <div><label for="fSource">Source</label><select id="fSource"></select></div>
+        <div><label for="fStatus">Status</label><select id="fStatus"></select></div>
+        <div><label for="fSalary">Salary</label><input id="fSalary" maxlength="40" placeholder="e.g. €60–70k"></div>
+        <div><label for="fApplied">Applied on</label><input id="fApplied" type="date"></div>
+        <div><label for="fFollow">Follow up on</label><input id="fFollow" type="date"></div>
+        <div><label for="fContact">Contact person</label><input id="fContact" maxlength="80"></div>
+        <div><label for="fUrl">Job ad link</label><input id="fUrl" type="url" maxlength="300" placeholder="https://…"></div>
+      </div>
+      <fieldset>
+        <legend>Documents sent</legend>
+        <label class="check"><input type="checkbox" id="fCv"> Lebenslauf (CV)</label>
+        <label class="check"><input type="checkbox" id="fLetter"> Anschreiben (cover letter)</label>
+        <label class="check"><input type="checkbox" id="fCerts"> Zeugnisse (certificates)</label>
+      </fieldset>
+      <label for="fNotes">Notes</label>
+      <textarea id="fNotes" rows="3" maxlength="500"></textarea>
+      <p id="formMsg" class="form-msg" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="deleteBtn" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+        <button type="submit" class="primary" id="saveBtn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">Demo data only: all companies and people are fictional. Data stays in a local SQLite file.</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
