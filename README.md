@@ -92,8 +92,8 @@ applytrack/
 │   └── seed.js       fictional demo data
 ├── public/           frontend (index.html, css/styles.css, js/app.js)
 ├── tests/            Jest tests (validate, stats, api)
-├── scripts/          developer helpers (screenshots, demo video)
-└── docs/             documentation assets (screenshots)
+└── scripts/          developer helpers (screenshots, demo video)
+
 ```
 
 ## Limitations
