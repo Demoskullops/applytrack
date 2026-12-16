@@ -91,8 +91,7 @@ applytrack/
 │   ├── db.js         SQLite schema and connection
 │   └── seed.js       fictional demo data
 ├── public/           frontend (index.html, css/styles.css, js/app.js)
-├── tests/            Jest tests (validate, stats, api)
-└── scripts/          developer helpers (screenshots, demo video)
+└── tests/            Jest tests (validate, stats, api)
 
 ```
 
