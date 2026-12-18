@@ -100,3 +100,5 @@ applytrack/
 This is a university project: there is a single user and no login. 
 A production version would need user accounts, e-mail reminders and file uploads for documents.
 The search section may appear cluttered if there are too many listings.
+If the date is overdue, there is no action to make the user aware of it.
+There are no language options other than English.
